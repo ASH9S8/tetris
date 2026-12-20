@@ -1,0 +1,218 @@
+[gd_scene format=3 uid="uid://u1jkfaj7rxw0"]
+
+[ext_resource type="Script" uid="uid://cm5xvivs6tbbv" path="res://Scripts/game_board.gd" id="1_r150o"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rgh2o"]
+bg_color = Color(0.14117648, 0.14117648, 0.1764706, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.27058825, 0.27058825, 0.3137255, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pbw6q"]
+bg_color = Color(0.16078432, 0.16078432, 0.21176471, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.46666667, 0.46666667, 0.5411765, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r150o"]
+bg_color = Color(0.25882354, 0.64705884, 0.9607843, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kln2b"]
+bg_color = Color(0.27058825, 0.27058825, 0.3137255, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_idj7w"]
+bg_color = Color(0.16078432, 0.16078432, 0.21176471, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.46666667, 0.46666667, 0.5411765, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="Main" type="Node2D" unique_id=1710178616]
+
+[node name="GameBoard" type="Node2D" parent="." unique_id=1596428306]
+position = Vector2(20, 100)
+script = ExtResource("1_r150o")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1954365086]
+
+[node name="HUDPanel" type="Panel" parent="UI" unique_id=777353416]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 590.0
+offset_bottom = 85.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_rgh2o")
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=318109429]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 89.0
+offset_bottom = 43.0
+theme_override_colors/font_color = Color(0.25882354, 0.64705884, 0.9607843, 1)
+theme_override_font_sizes/font_size = 20
+text = "Score: 0"
+
+[node name="HighScoreLabel" type="Label" parent="UI" unique_id=105591910]
+offset_left = 350.0
+offset_top = 20.0
+offset_right = 406.0
+offset_bottom = 43.0
+theme_override_colors/font_color = Color(1, 0.7921569, 0.15686275, 1)
+theme_override_font_sizes/font_size = 20
+text = "High Score: 0"
+
+[node name="PauseButton" type="Button" parent="UI" unique_id=2000921759]
+custom_minimum_size = Vector2(100, 45)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -100.0
+offset_right = -50.0
+offset_bottom = -55.0
+grow_horizontal = 0
+grow_vertical = 0
+offset_transform_enabled = true
+theme_override_styles/normal = SubResource("StyleBoxFlat_pbw6q")
+text = "II"
+
+[node name="PausePanel" type="Panel" parent="UI" unique_id=1698023970]
+visible = false
+offset_left = 30.0
+offset_top = 300.0
+offset_right = 330.0
+offset_bottom = 540.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/PausePanel" unique_id=1803232108]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(15, 15)
+pivot_offset_ratio = Vector2(15, 15)
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="PauseLabel" type="Label" parent="UI/PausePanel/VBoxContainer" unique_id=1068677876]
+visible = false
+layout_mode = 2
+text = "GAME OVER!!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 20
+maximum_font_size = 20
+
+[node name="ResumeButton" type="Button" parent="UI/PausePanel/VBoxContainer" unique_id=1918612162]
+custom_minimum_size = Vector2(180, 45)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_r150o")
+text = "RESUME"
+
+[node name="QuitButton" type="Button" parent="UI/PausePanel/VBoxContainer" unique_id=1642661912]
+custom_minimum_size = Vector2(180, 45)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_kln2b")
+text = "QUIT"
+
+[node name="GameOverPanel" type="Panel" parent="UI" unique_id=277043774]
+visible = false
+offset_left = 30.0
+offset_top = 300.0
+offset_right = 330.0
+offset_bottom = 540.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_idj7w")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/GameOverPanel" unique_id=324352797]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(15, 15)
+pivot_offset_ratio = Vector2(15, 15)
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="GameOverLabel" type="Label" parent="UI/GameOverPanel/VBoxContainer" unique_id=52953791]
+visible = false
+layout_mode = 2
+text = "GAME OVER!!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 20
+maximum_font_size = 20
+
+[node name="FinalScoreLabel" type="Label" parent="UI/GameOverPanel/VBoxContainer" unique_id=348781704]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="UI/GameOverPanel/VBoxContainer" unique_id=744985928]
+custom_minimum_size = Vector2(180, 45)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_r150o")
+text = "RESTART"
+
+[node name="QuitButton" type="Button" parent="UI/GameOverPanel/VBoxContainer" unique_id=735616451]
+custom_minimum_size = Vector2(180, 45)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_kln2b")
+text = "QUIT"
+
+[node name="MatchLabel" type="Label" parent="UI" unique_id=542446259]
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 104.0
+offset_bottom = 73.0
+theme_override_colors/font_color = Color(0.67058825, 0.2784314, 0.7372549, 1)
+theme_override_font_sizes/font_size = 18
+text = "Matches: 0"
+
+[node name="NextPieceLabel" type="Label" parent="UI" unique_id=1764059064]
+offset_left = 370.0
+offset_top = 180.0
+offset_right = 458.0
+offset_bottom = 203.0
+text = "NEXT PIECE"
